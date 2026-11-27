@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+header('X-Robots-Tag: noindex, nofollow');
 require __DIR__.'/auth/bootstrap.php';
 auth_boot();
 $user=auth_user();
@@ -93,7 +94,8 @@ if($api!==''){
  reply(['error'=>'Neznámá akce.'],404);
 }
 ?>
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="cs"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102c58"><meta name="csrf-token" content="<?=htmlspecialchars((string)($_SESSION['csrf']??''),ENT_QUOTES)?>">
 <meta name="description" content="Moje krypto – soukromá evidence BTC a ETH, online kurzy v CZK, analýza, DCA a simulace.">
 <title>Moje krypto | Jiří Janoušek</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261106-mobile-header-v2">

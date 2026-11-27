@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+header('X-Robots-Tag: noindex, nofollow');
 require __DIR__.'/auth/bootstrap.php';
 // Self-contained privacy view for Moje krypto.
 auth_boot();

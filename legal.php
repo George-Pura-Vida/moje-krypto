@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+header('X-Robots-Tag: noindex, nofollow');
 /** Public terms, privacy and cookie information; does not access account records. */
 $allowed=['terms'=>'Podmínky používání','legal'=>'Právní upozornění','privacy'=>'Ochrana osobních údajů (GDPR)','cookies'=>'Cookies a místní úložiště'];
 $view=(string)($_GET['view']??'terms');
@@ -9,7 +10,8 @@ header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 ?>
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="cs"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $h($allowed[$view]) ?> · Moje krypto</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/privacy.css?v=2">
